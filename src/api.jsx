@@ -169,3 +169,14 @@ export function requesTvDetails(ID){
   return `${TV_DETAILS_BASE_URL}${ID}?api_key=${API_KEY}`
  
 };
+
+
+// Search movies only
+export function searchMovies(query, page = 1) {
+    return `${BASE_URL}/search/movie?api_key=${API_KEY}&query=${encodeURIComponent(query)}&page=${page}&include_adult=false`;
+}
+
+// Search TV shows only
+export function searchTv(query, page = 1) {
+    return `${BASE_URL}/search/tv?api_key=${API_KEY}&query=${encodeURIComponent(query)}&page=${page}&include_adult=false`;
+}
